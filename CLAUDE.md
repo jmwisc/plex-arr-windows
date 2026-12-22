@@ -54,7 +54,7 @@ Verify each step before moving on.
    - `docker exec qbittorrent curl -s https://ipinfo.io/ip` differs from `(Invoke-RestMethod https://ipinfo.io/ip)`.
      If they match, or the first command fails, **stop and fix the VPN** before anything downloads.
 5. **Web UIs respond** (status 200, or a redirect/401 for a login page): 8080, 9696, 8989, 7878, 6767,
-   5055, 8265, 3000 (+ 6789 with the usenet profile). Use
+   5055, 8265, 3000 (+ 6789 with the usenet profile, 81 with the proxy profile). Use
    `Invoke-WebRequest -UseBasicParsing -Uri http://localhost:<port> -MaximumRedirection 0 -ErrorAction SilentlyContinue`.
 6. **Cross-network check**: `docker exec seerr wget -q -O /dev/null -S http://nordlynx:8989 2>&1 | Select-String HTTP`
    returns a status line. If it times out, `LAN_SUBNETS` is missing `172.16.0.0/12`.
@@ -64,6 +64,26 @@ Verify each step before moving on.
 9. **Dockhand** (§9): nightly update check with auto-update and the critical/high hold.
 10. **End-to-end test**: "Test the whole chain" in `CONNECTING.md`.
 11. **Backup**: run `scripts\backup.ps1` once; `.tar.gz` files appear in `backups\`.
+
+## Optional: Nginx Proxy Manager (`NPM.md`)
+
+Only if the user wants HTTPS names. Profile `proxy`; container `npm`, admin UI `http://localhost:81`.
+
+- **Needs from the user:** their domain, DNS at Cloudflare (or another NPM-supported provider), the
+  PC's fixed LAN IP, and a Cloudflare API token (Edit zone DNS, one zone). The token is a secret: the
+  user pastes it into NPM's certificate form themselves. Never put it in `.env`, the repo, or the chat.
+- **Before starting:** ports 80/443 free:
+  `Get-NetTCPConnection -LocalPort 80,443 -State Listen -ErrorAction SilentlyContinue` returns nothing.
+- **Checks:**
+  - `Resolve-DnsName sonarr.<sub>.<domain>` returns the PC's LAN IP (if not: grey-cloud records,
+    router DNS rebind protection).
+  - After the user creates the certificate and proxy hosts:
+    `(Invoke-WebRequest https://sonarr.<sub>.<domain> -UseBasicParsing -MaximumRedirection 0 -ErrorAction SilentlyContinue).StatusCode`
+    returns 200/302/401 with no certificate error.
+- Forward hosts: VPN apps → `nordlynx:<port>`; `seerr:5055`, `tdarr:8265`, `dockhand:3000`.
+- **Don't open ports on the router** or make anything public unless the user explicitly asks, and
+  then follow NPM.md's "Opening something to the internet" section (password Access Lists on every
+  host except Seerr; Docker Desktop hides client IPs, so IP allow-lists don't work). Never expose port 81.
 
 ## Useful commands
 

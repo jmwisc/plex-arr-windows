@@ -7,7 +7,7 @@
 #   nordlynx (NordVPN, WireGuard) ── prowlarr, sonarr, radarr, bazarr, qbittorrent, flaresolverr, nzbget
 #       All of these share nordlynx's network: their traffic goes through the VPN, they reach each
 #       other at localhost:<port>, and their web UIs are published on nordlynx's ports below.
-#   seerr, tdarr, dockhand: normal network (seerr reaches the apps at nordlynx:<port>).
+#   seerr, tdarr, dockhand, npm: normal network (they reach the VPN apps at nordlynx:<port>).
 #
 # App settings live in Docker named volumes (inside Docker's Linux VM), not on a Windows folder:
 # the apps use SQLite databases, which get locked or corrupted on Windows bind mounts.
@@ -203,6 +203,25 @@ services:
     #           capabilities: [gpu, video, compute, utility]
     #   environment add: - NVIDIA_DRIVER_CAPABILITIES=all
 
+  # ---------------------------------------------------------------- HTTPS reverse proxy (optional)
+  # Nginx Proxy Manager: https://sonarr.<your-domain> etc. with Let's Encrypt certificates.
+  # Turn on with COMPOSE_PROFILES=proxy in .env and follow NPM.md. Admin UI http://localhost:81.
+  # Uses NPM's built-in SQLite database (in a named volume), so no extra database container.
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: npm
+    restart: unless-stopped
+    profiles: ["proxy"]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"       # admin UI; keep it LAN-only (never port-forward it)
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+
   # ---------------------------------------------------------------- updates and management
   # Web UI for Docker that also auto-updates the containers on a schedule. http://localhost:3000
   dockhand:
@@ -243,3 +262,5 @@ volumes:
   tdarr-logs:
   dockhand-data:
   dockhand-db:
+  npm-data:
+  npm-letsencrypt:

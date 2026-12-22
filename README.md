@@ -14,6 +14,7 @@ A home media server on one Windows PC:
 | **Bazarr** | Downloads subtitles | http://localhost:6767 |
 | **Tdarr** | Re-encodes the library to H.265 to save disk space | http://localhost:8265 |
 | **Dockhand** | Docker web UI; updates all containers automatically every night | http://localhost:3000 |
+| **Nginx Proxy Manager** *(optional)* | HTTPS addresses like `https://sonarr.media.example.com` with Let's Encrypt certificates ([NPM.md](NPM.md)) | http://localhost:81 |
 | **NordLynx** | NordVPN (WireGuard) tunnel for the download apps; no web page | — |
 | **FlareSolverr** | Helper for Prowlarr; no web page | — |
 
@@ -99,7 +100,7 @@ notepad .env
 ```
 
 Set `TZ` (e.g. `America/New_York`), `DATA_ROOT` (e.g. `D:/data`, **forward slashes**), and
-`COMPOSE_PROFILES=usenet` if you want NZBGet. Leave the other values as they are. Save and close.
+`COMPOSE_PROFILES` (`usenet` for NZBGet, `proxy` for Nginx Proxy Manager; comma-separated). Leave the other values as they are. Save and close.
 
 **NordVPN key:** NordLynx needs your account's WireGuard private key, which NordVPN only gives out
 through its API:
@@ -153,7 +154,13 @@ docker exec qbittorrent curl -s https://ipinfo.io/ip   # must NOT be your home I
 Follow **[CONNECTING.md](CONNECTING.md)**, in order: qBittorrent, Prowlarr, Sonarr/Radarr, Plex,
 Bazarr, Seerr, then Tdarr and Dockhand. Allow about an hour the first time.
 
-## 6. Use it
+## 6. Optional: HTTPS addresses
+
+To use names like `https://requests.media.example.com` with trusted Let's Encrypt certificates
+instead of `http://<ip>:<port>`, follow **[NPM.md](NPM.md)**. You need a domain with DNS at
+Cloudflare (or another supported provider); nothing gets opened to the internet.
+
+## 7. Use it
 
 - Family and friends: share the Plex server with them (Plex → Settings → Manage Library Access),
   then they request things at `http://<pc-ip>:5055` and sign in with their Plex account.
@@ -199,4 +206,5 @@ Sonarr, Radarr and Prowlarr also make their own weekly backups (System → Backu
 | `scripts/make-folders.ps1` | Creates the `D:\data` layout and Dockhand's DB password |
 | `scripts/backup.ps1` | Backs up all app settings |
 | `CONNECTING.md` | Step-by-step wiring of the apps, Tdarr and Dockhand |
+| `NPM.md` | Optional HTTPS with Nginx Proxy Manager and Let's Encrypt |
 | `CLAUDE.md` | Instructions for deploying with Claude |
