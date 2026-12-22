@@ -22,19 +22,7 @@ From other devices on the network, replace `localhost` with the PC's IP address.
 
 How they fit together (the full wiring is in **[CONNECTING.md](CONNECTING.md)**):
 
-```
-                ┌──────────── NordVPN tunnel (nordlynx) ─────────────┐
- Seerr ─request─┼─► Sonarr / Radarr ◄── Prowlarr (+FlareSolverr)      │
-                │       │      ▲                                     │
-                │ "get" │      │ "done"         Bazarr (subtitles)   │
-                │       ▼      │                                     │
-                │   qBittorrent / NZBGet                             │
-                └───────┼────────────────────────────────────────────┘
-                        ▼
-      D:\data\torrents ──(Sonarr/Radarr move + rename)──► D:\data\media ──► Plex
-                                                              ▲
-                                                Tdarr (shrinks files in place)
-```
+![How the apps fit together: Seerr sends requests to Sonarr/Radarr, which search via Prowlarr and send downloads to qBittorrent/NZBGet inside the NordVPN tunnel; finished files move from D:\data\torrents to D:\data\media, which Plex serves and Tdarr shrinks in place.](docs/how-it-fits.svg)
 
 Only use this for content you have the right to download.
 

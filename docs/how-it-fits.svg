@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="980" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How the Plex and arr apps fit together</title>
+  <style>
+    .box   { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; }
+    .key   { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .vpn   { fill: #0969da; fill-opacity: 0.04; stroke: #0969da; stroke-width: 2; stroke-dasharray: 8 5; }
+    .t     { fill: #1f2328; font-size: 16px; font-weight: 600; }
+    .s     { fill: #57606a; font-size: 13px; }
+    .vpnt  { fill: #0969da; font-size: 14px; font-weight: 600; }
+    .line  { stroke: #57606a; stroke-width: 1.8; fill: none; }
+    .dash  { stroke: #8c959f; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+    .head  { fill: #57606a; }
+    .bg    { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .box  { fill: #161b22; stroke: #6e7681; }
+      .key  { fill: #0c2d6b; stroke: #4493f8; }
+      .vpn  { fill: #4493f8; fill-opacity: 0.06; stroke: #4493f8; }
+      .t    { fill: #e6edf3; }
+      .s    { fill: #9198a1; }
+      .vpnt { fill: #4493f8; }
+      .line { stroke: #9198a1; }
+      .dash { stroke: #6e7681; }
+      .head { fill: #9198a1; }
+      .bg   { fill: #0d1117; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <!-- VPN tunnel -->
+  <rect class="vpn" x="180" y="20" width="580" height="240" rx="14"/>
+  <text class="vpnt" x="470" y="44" text-anchor="middle">NordVPN tunnel (nordlynx)</text>
+
+  <!-- Seerr -> Sonarr/Radarr -->
+  <rect class="box" x="20" y="70" width="120" height="50" rx="8"/>
+  <text class="t" x="80" y="100" text-anchor="middle">Seerr</text>
+  <line class="line" x1="140" y1="95" x2="216" y2="95" marker-end="url(#a)"/>
+  <rect class="bg" x="152" y="76" width="56" height="14"/>
+  <text class="s" x="180" y="87" text-anchor="middle">request</text>
+
+  <!-- Sonarr / Radarr -->
+  <rect class="key" x="220" y="70" width="180" height="50" rx="8"/>
+  <text class="t" x="310" y="100" text-anchor="middle">Sonarr / Radarr</text>
+
+  <!-- Prowlarr -> Sonarr/Radarr -->
+  <rect class="box" x="510" y="64" width="220" height="62" rx="8"/>
+  <text class="t" x="620" y="91" text-anchor="middle">Prowlarr</text>
+  <text class="s" x="620" y="110" text-anchor="middle">+ FlareSolverr</text>
+  <line class="line" x1="510" y1="95" x2="404" y2="95" marker-end="url(#a)"/>
+  <text class="s" x="457" y="87" text-anchor="middle">indexers</text>
+
+  <!-- Bazarr -->
+  <rect class="box" x="510" y="170" width="220" height="50" rx="8"/>
+  <text class="t" x="620" y="200" text-anchor="middle">Bazarr</text>
+  <text class="s" x="620" y="236" text-anchor="middle">fetches subtitles</text>
+  <path class="dash" d="M400,110 L510,195"/>
+
+  <!-- download clients -->
+  <rect class="box" x="205" y="180" width="210" height="50" rx="8"/>
+  <text class="t" x="310" y="210" text-anchor="middle">qBittorrent / NZBGet</text>
+  <line class="line" x1="280" y1="120" x2="280" y2="176" marker-end="url(#a)"/>
+  <text class="s" x="270" y="153" text-anchor="end">"get"</text>
+  <line class="line" x1="340" y1="180" x2="340" y2="124" marker-end="url(#a)"/>
+  <text class="s" x="350" y="153">"done"</text>
+
+  <!-- storage path -->
+  <line class="line" x1="310" y1="230" x2="310" y2="316" marker-end="url(#a)"/>
+
+  <rect class="box" x="200" y="320" width="220" height="50" rx="8"/>
+  <text class="t" x="310" y="350" text-anchor="middle" font-family="Consolas, Menlo, monospace">D:\data\torrents</text>
+
+  <line class="line" x1="420" y1="345" x2="556" y2="345" marker-end="url(#a)"/>
+  <text class="s" x="488" y="330" text-anchor="middle">Sonarr / Radarr</text>
+  <text class="s" x="488" y="366" text-anchor="middle">move + rename</text>
+
+  <rect class="box" x="560" y="320" width="200" height="50" rx="8"/>
+  <text class="t" x="660" y="350" text-anchor="middle" font-family="Consolas, Menlo, monospace">D:\data\media</text>
+
+  <line class="line" x1="760" y1="345" x2="826" y2="345" marker-end="url(#a)"/>
+  <rect class="key" x="830" y="320" width="130" height="50" rx="8"/>
+  <text class="t" x="895" y="350" text-anchor="middle">Plex</text>
+
+  <!-- Tdarr -->
+  <rect class="box" x="560" y="410" width="200" height="50" rx="8"/>
+  <text class="t" x="660" y="440" text-anchor="middle">Tdarr</text>
+  <line class="line" x1="660" y1="410" x2="660" y2="374" marker-end="url(#a)"/>
+  <text class="s" x="672" y="396">shrinks files in place</text>
+</svg>
